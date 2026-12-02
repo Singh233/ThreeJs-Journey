@@ -86,7 +86,7 @@ Every lesson is its own small project with its own `package.json`:
 
 ## Run Project Locally
 
-You need [Node.js](https://nodejs.org/) 22.12 or newer (20.19+ also works).
+You need [Node.js](https://nodejs.org/) 22.12 or newer.
 
 Clone the project
 
@@ -126,7 +126,7 @@ Build for production (output goes to the lesson's `dist/` folder)
 
 ## Tests
 
-The `tests/` folder builds every lesson, checks them for known vulnerabilities with `npm audit`, and opens each production build in headless Chromium. A lesson fails if it logs an error or a three.js deprecation warning, if a file fails to load, or if its canvas stays blank. The same checks run on GitHub Actions for every push and pull request, and Dependabot opens monthly update PRs for all lessons.
+The `tests/` folder builds every lesson, checks them for known vulnerabilities with `npm audit`, and opens each production build in headless Chromium. A lesson fails if it logs an error or a three.js deprecation warning, if a file fails to load, or if its canvas stays blank. The same checks run on GitHub Actions for every pull request and every push to `main`, and Dependabot opens monthly update PRs for all lessons.
 
 ```bash
   cd tests
