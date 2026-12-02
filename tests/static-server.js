@@ -26,13 +26,22 @@ const mimeTypes = {
 /**
  * Minimal static file server for a built lesson (its dist/ folder) on a random local port.
  */
-export function serveDirectory(root) {
+export function serveDirectory(directory) {
+    const root = path.resolve(directory)
     const server = http.createServer((request, response) => {
-        let pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+        let pathname
+        try {
+            pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+        } catch {
+            response.writeHead(400)
+            response.end('Bad request')
+            return
+        }
         if (pathname.endsWith('/')) pathname += 'index.html'
 
+        // Only serve files inside root (an encoded "../" survives URL parsing)
         const file = path.join(root, pathname)
-        const exists = file.startsWith(root) && fs.existsSync(file) && !fs.statSync(file).isDirectory()
+        const exists = file.startsWith(root + path.sep) && fs.existsSync(file) && !fs.statSync(file).isDirectory()
 
         // Browsers ask for a favicon on their own, the lessons don't have one
         if (!exists && pathname === '/favicon.ico') {
