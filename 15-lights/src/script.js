@@ -17,28 +17,29 @@ const scene = new THREE.Scene()
 
 /**
  * Lights
+ * (intensities retuned for three.js r155+ physically based lights and sRGB output, to keep the original look)
  */
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0x00fffc, 0.3);
+const directionalLight = new THREE.DirectionalLight(0x00fffc, 0.9);
 directionalLight.position.set(1, 0.25, 0);
 scene.add(directionalLight);
 
-const hemisphereLight = new THREE.HemisphereLight(0xff0000, 0x0000ff, 0.3);
+const hemisphereLight = new THREE.HemisphereLight(0xff0000, 0x0000ff, 1.2);
 scene.add(hemisphereLight)
 
-const pointLight = new THREE.PointLight(0xff9000, 0.5, 3, 2);
+const pointLight = new THREE.PointLight(0xff9000, 1.2, 3, 1);
 pointLight.position.set(1, -0.5, 1);
 scene.add(pointLight)
 
-const rectAreaLight = new THREE.RectAreaLight(0x4e00ff, 2, 1, 1)
+const rectAreaLight = new THREE.RectAreaLight(0x4e00ff, 4, 1, 1)
 rectAreaLight.position.set(-1.5, 0, 1.5);
 rectAreaLight.lookAt(new THREE.Vector3())
 scene.add(rectAreaLight);
 
-const spotLight = new THREE.SpotLight(0x78ff00, 0.5, 6, Math.PI * 0.1, 0.25, 1);
+const spotLight = new THREE.SpotLight(0x78ff00, 0.9, 6, Math.PI * 0.1, 0.25, 0);
 spotLight.position.set(0, 2, 3);
 scene.add(spotLight);
 scene.add(spotLight.target);
@@ -62,29 +63,29 @@ spotLight.target.position.x = -0.75;
 
 // folder
 const folderAmbientLight = gui.addFolder('Ambient Light');
-folderAmbientLight.add(ambientLight, 'intensity').min(0).max(1).step(0.001);
+folderAmbientLight.add(ambientLight, 'intensity').min(0).max(3).step(0.001);
 
 
 // folder
 const folderDirectionalLight = gui.addFolder('Directional Light');
-folderDirectionalLight.add(directionalLight, 'intensity').min(0).max(1).step(0.001);
+folderDirectionalLight.add(directionalLight, 'intensity').min(0).max(3).step(0.001);
 
 
 // folder
 const folderHemisphereLight = gui.addFolder('Hemisphere Light');
-folderHemisphereLight.add(hemisphereLight, 'intensity').min(0).max(1).step(0.001);
+folderHemisphereLight.add(hemisphereLight, 'intensity').min(0).max(3).step(0.001);
 
 // folder
 const folderPointLight = gui.addFolder('Point Light');
-folderPointLight.add(pointLight, 'intensity').min(0).max(1).step(0.001);
+folderPointLight.add(pointLight, 'intensity').min(0).max(3).step(0.001);
 
 // folder
 const folderRectAreaLight = gui.addFolder('RectArea Light');
-folderRectAreaLight.add(rectAreaLight, 'intensity').min(0).max(1).step(0.001);
+folderRectAreaLight.add(rectAreaLight, 'intensity').min(0).max(3).step(0.001);
 
 // folder
 const folderSpotLight = gui.addFolder('Spot Light');
-folderSpotLight.add(spotLight, 'intensity').min(0).max(1).step(0.001);
+folderSpotLight.add(spotLight, 'intensity').min(0).max(3).step(0.001);
 
 
 
@@ -176,11 +177,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Update objects
     sphere.rotation.y = 0.1 * elapsedTime

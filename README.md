@@ -1,5 +1,7 @@
 # 🍩 ThreeJs Journey
 
+[![CI](https://github.com/Singh233/ThreeJs-Journey/actions/workflows/ci.yml/badge.svg)](https://github.com/Singh233/ThreeJs-Journey/actions/workflows/ci.yml)
+
 Three.js is a popular open-source JavaScript library used for creating 3D graphics on the web. It provides a range of features for creating 3D scenes, including 3D object creation, lighting, camera control, and more. Three.js is compatible with most modern browsers and can be used with other web technologies such as HTML, CSS, and JavaScript. It has a large and active community of developers who contribute to its development and share their work and knowledge. Three.js is commonly used for creating games, visualizations, and interactive experiences on the web. It requires a solid understanding of both JavaScript and 3D graphics concepts and offers a range of resources for learning and getting started.
 
 To get started with Three.js, you will need to have a good understanding of JavaScript and some basic 3D graphics concepts. You can start by exploring the Three.js documentation and examples, which provide a range of resources for getting started and learning the basics. From there, you can gradually build your knowledge and skills, experimenting with different features and techniques to create engaging and interactive 3D experiences on the web.
@@ -75,18 +77,27 @@ Overall, learning Three.js is a valuable and exciting journey, as it allows you 
 ![r3fportal](https://github.com/Singh233/ThreeJs-Journey/assets/37498067/df3b44fa-d85f-46ad-b57c-1fe62644aa07)
 
 
+## Tech Stack
+
+Every lesson is its own small project with its own `package.json`:
+
+- **Lessons 04 – 40:** [three.js](https://threejs.org/) r187 + [Vite](https://vite.dev/) 8, with [lil-gui](https://lil-gui.georgealways.com/), [GSAP](https://gsap.com/) and [cannon-es](https://pmndrs.github.io/cannon-es/) where needed
+- **Lessons 43 – 51:** [React](https://react.dev/) 19 + [React Three Fiber](https://r3f.docs.pmnd.rs/) 9 + [drei](https://drei.docs.pmnd.rs/) 10, with [leva](https://github.com/pmndrs/leva), [r3f-perf](https://github.com/utsuboco/r3f-perf) and [@react-three/postprocessing](https://react-postprocessing.docs.pmnd.rs/)
+
 ## Run Project Locally
+
+You need [Node.js](https://nodejs.org/) 22.12 or newer (20.19+ also works).
 
 Clone the project
 
 ```bash
-  git clone https://github.com/Singh233/Three.Js-Journey.git
+  git clone https://github.com/Singh233/ThreeJs-Journey.git
 ```
 
 Go to the project directory
 
 ```bash
-  cd Three.Js-Journey
+  cd ThreeJs-Journey
 ```
 
 Open any lesson (Starting from 4)
@@ -106,6 +117,34 @@ Start the server
 ```bash
   npm run dev
 ```
+
+Build for production (output goes to the lesson's `dist/` folder)
+
+```bash
+  npm run build
+```
+
+## Tests
+
+The `tests/` folder builds every lesson, checks them for known vulnerabilities with `npm audit`, and opens each production build in headless Chromium. A lesson fails if it logs an error or a three.js deprecation warning, if a file fails to load, or if its canvas stays blank. The same checks run on GitHub Actions for every push and pull request, and Dependabot opens monthly update PRs for all lessons.
+
+```bash
+  cd tests
+  npm install
+  npx playwright install chromium
+  npm run build-lessons
+  npm run audit-lessons
+  npm test
+```
+
+To only build or test some lessons, pass their names or number prefixes:
+
+```bash
+  npm run build-lessons -- 15 49
+  LESSONS=15,49 npm test
+```
+
+A screenshot of every lesson is saved in `tests/output/screenshots/`.
 
 
 

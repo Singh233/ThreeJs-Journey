@@ -33,7 +33,7 @@ fontLoader.load(
     (font) =>
     {
         // Material
-        const material = new THREE.MeshNormalMaterial({ matcap: matcapTexture })
+        const material = new THREE.MeshNormalMaterial()
 
         // Text
         const textGeometry = new TextGeometry(
@@ -41,7 +41,7 @@ fontLoader.load(
             {
                 font: font,
                 size: 0.5,
-                height: 0.2,
+                depth: 0.2,
                 curveSegments: 12,
                 bevelEnabled: true,
                 bevelThickness: 0.03,
@@ -123,11 +123,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Rotate donuts
     scene.traverse((child) => {

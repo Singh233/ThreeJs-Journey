@@ -24,8 +24,8 @@ export default function Experience() {
     <>
       <orbitControls args={[camera, gl.domElement]} />
 
-      <ambientLight intensity={0.5} />
-      <directionalLight position={[1, 2, 3]} intensity={1.5} />
+      <ambientLight intensity={1.5} />
+      <directionalLight position={[1, 2, 3]} intensity={4.5} />
 
       <group ref={group}>
         <mesh position-x={-2} rotation-y={Math.PI * 0.32}>

@@ -29,8 +29,8 @@ export default function Experience() {
       {perfVisible && <Perf position="top-left" />}
       <OrbitControls makeDefault />
 
-      <directionalLight position={[1, 2, 3]} intensity={1.5} />
-      <ambientLight intensity={0.5} />
+      <directionalLight position={[1, 2, 3]} intensity={4.5} />
+      <ambientLight intensity={1.5} />
 
       <mesh position={[position.x, position.y, 0]} visible={visible}>
         <sphereGeometry />

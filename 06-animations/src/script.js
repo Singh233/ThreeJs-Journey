@@ -32,8 +32,8 @@ const renderer = new THREE.WebGLRenderer({
 })
 renderer.setSize(sizes.width, sizes.height)
 
-// Clock
-const clock = new THREE.Clock();
+// Timer
+const timer = new THREE.Timer();
 
 gsap.to(mesh.position, { duration: 1, delay: 1, x: 2})
 gsap.to(mesh.position, { duration: 1, delay: 2, x: 0})
@@ -42,7 +42,8 @@ gsap.to(mesh.position, { duration: 1, delay: 2, x: 0})
 // Animation
 const tick = () => {
     // Time
-    // const elapsedTime = clock.getElapsedTime();
+    // timer.update();
+    // const elapsedTime = timer.getElapsed();
     
     
     // // Update objects

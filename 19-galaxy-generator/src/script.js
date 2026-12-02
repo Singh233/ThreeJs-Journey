@@ -49,8 +49,9 @@ const generateGalaxy = () => {
     const positions = new Float32Array(parameters.count * 3);
     const colors = new Float32Array(parameters.count * 3);
 
-    const colorInside = new THREE.Color(parameters.insideColor);
-    const colorOutside = new THREE.Color(parameters.outsideColor);
+    // Colors are mixed in sRGB space, so the gradient keeps the look it had before three.js color management
+    const colorInside = new THREE.Color(parameters.insideColor).convertLinearToSRGB();
+    const colorOutside = new THREE.Color(parameters.outsideColor).convertLinearToSRGB();
 
     for (let i = 0; i < parameters.count; i++) {
         const i3 = i * 3;
@@ -70,7 +71,7 @@ const generateGalaxy = () => {
 
         // Color
         const mixedColor = colorInside.clone();
-        mixedColor.lerp(colorOutside, radius / parameters.radius);
+        mixedColor.lerp(colorOutside, radius / parameters.radius).convertSRGBToLinear();
 
         colors[i3 + 0] = mixedColor.r;
         colors[i3 + 1] = mixedColor.g;
@@ -159,11 +160,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Rotate galaxy
 

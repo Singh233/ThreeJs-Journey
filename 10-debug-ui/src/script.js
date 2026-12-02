@@ -108,10 +108,11 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 const tick = () => {
-    const elapsedTime = clock.getElapsedTime();
+    timer.update();
+    const elapsedTime = timer.getElapsed();
 
     // Update controls
     controls.update();

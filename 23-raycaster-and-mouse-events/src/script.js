@@ -130,25 +130,27 @@ gltfLoader.load(
 
 /**
  * Lights
+ * (intensities retuned for three.js r155+ physically based lights and sRGB output, to keep the original look)
  */
 
-const ambientLight = new THREE.AmbientLight('#ffffff', 0.5);
+const ambientLight = new THREE.AmbientLight('#ffffff', 1);
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight('#ffffff', 0.5);
+const directionalLight = new THREE.DirectionalLight('#ffffff', 1);
 directionalLight.position.set(1, 2, 3);
 scene.add(directionalLight);
 
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 let currentIntersect = null;
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Animate objects
     object1.position.y = Math.sin(elapsedTime * 0.3) * 1.5;

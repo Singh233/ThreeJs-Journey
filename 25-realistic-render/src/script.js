@@ -28,10 +28,12 @@ const scene = new THREE.Scene()
  * Update all materials
  */
 const updateAllMaterials = () => {
+    // Since three.js r163, materials lit by scene.environment use scene.environmentIntensity
+    scene.environmentIntensity = debugObject.envMapIntensity;
+
     scene.traverse((child) => {
         if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
             // child.material.envMap = environmentMap;
-            child.material.envMapIntensity = debugObject.envMapIntensity;
             child.material.needsUpdate = true;
             child.castShadow = true;
             child.receiveShadow = true
@@ -52,7 +54,7 @@ const environmentMap = cubeTextureLoader.load([
     '/textures/environmentMaps/0/nz.jpg',
 ])
 
-environmentMap.encoding = THREE.sRGBEncoding;
+environmentMap.colorSpace = THREE.SRGBColorSpace;
 scene.background = environmentMap;
 scene.environment = environmentMap;
 
@@ -146,12 +148,11 @@ const renderer = new THREE.WebGLRenderer({
 })
 renderer.setSize(sizes.width, sizes.height)
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-renderer.physicallyCorrectLights = true;
-renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ReinhardToneMapping;
 renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 gui.add(renderer, 'toneMapping', {
     No: THREE.NoToneMapping,

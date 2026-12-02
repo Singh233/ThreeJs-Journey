@@ -50,14 +50,14 @@ export default function Experience() {
           geometry={nodes.poleLightA.geometry}
           position={nodes.poleLightA.position}
         >
-          <meshBasicMaterial color={"ffffe5"} />
+          <meshBasicMaterial color={"#ffffe5"} />
         </mesh>
 
         <mesh
           geometry={nodes.poleLightB.geometry}
           position={nodes.poleLightB.position}
         >
-          <meshBasicMaterial color={"ffffe5"} />
+          <meshBasicMaterial color={"#ffffe5"} />
         </mesh>
 
         <mesh

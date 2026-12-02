@@ -5,9 +5,10 @@ import {
   EffectComposer,
   Glitch,
   Noise,
+  ToneMapping,
   Vignette,
 } from "@react-three/postprocessing";
-import { BlendFunction, GlitchMode } from "postprocessing";
+import { BlendFunction, GlitchMode, ToneMappingMode } from "postprocessing";
 
 export default function Experience() {
   return (
@@ -26,14 +27,17 @@ export default function Experience() {
           mode={GlitchMode.SPORADIC}
         /> */}
         {/* <Noise premultiply blendFunction={BlendFunction.SOFT_LIGHT} /> */}
-        <Bloom mipmapBlur intensity={0.5} />
+        {/* luminanceThreshold was the default (0.9) before postprocessing raised it to 1 */}
+        <Bloom mipmapBlur intensity={0.5} luminanceThreshold={0.9} />
+        {/* The composer disables the renderer tone mapping, so apply it as the last effect */}
+        <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       </EffectComposer>
       <Perf position="top-left" />
 
       <OrbitControls makeDefault />
 
-      <directionalLight castShadow position={[1, 2, 3]} intensity={1.5} />
-      <ambientLight intensity={0.5} />
+      <directionalLight castShadow position={[1, 2, 3]} intensity={4.5} />
+      <ambientLight intensity={1.5} />
 
       <mesh castShadow position-x={-2}>
         <sphereGeometry />

@@ -82,6 +82,7 @@ const environmentMapTexture = cubeTextureLoader.load([
   '/textures/environmentMaps/0/pz.png',
   '/textures/environmentMaps/0/nz.png',
 ]);
+environmentMapTexture.colorSpace = THREE.SRGBColorSpace;
 
 /**
  * Physics
@@ -133,11 +134,12 @@ scene.add(floor);
 
 /**
  * Lights
+ * (intensities retuned for three.js r155+ physically based lights and sRGB output, to keep the original look)
  */
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+const ambientLight = new THREE.AmbientLight(0xffffff, 1.6);
 scene.add(ambientLight);
 
-const directionalLight = new THREE.DirectionalLight(0xffffff, 0.2);
+const directionalLight = new THREE.DirectionalLight(0xffffff, 0.4);
 directionalLight.castShadow = true;
 directionalLight.shadow.mapSize.set(1024, 1024);
 directionalLight.shadow.camera.far = 15;
@@ -194,7 +196,7 @@ const renderer = new THREE.WebGLRenderer({
   canvas: canvas,
 });
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.setSize(sizes.width, sizes.height);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -281,11 +283,12 @@ createBox(1, 1.5, 2, { x: 0, y: 3, z: 0 });
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 let oldElapsedTime = 0;
 
 const tick = () => {
-  const elapsedTime = clock.getElapsedTime();
+  timer.update();
+  const elapsedTime = timer.getElapsed();
   const deltaTime = elapsedTime - oldElapsedTime;
   oldElapsedTime = elapsedTime;
 
