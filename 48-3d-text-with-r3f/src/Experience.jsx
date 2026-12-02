@@ -59,7 +59,7 @@ export default function Experience() {
           material={material}
           font={"./fonts/helvetiker_regular.typeface.json"}
           size={0.75}
-          depth={0.2}
+          height={0.2}
           curveSegments={12}
           bevelEnabled
           bevelThickness={0.02}

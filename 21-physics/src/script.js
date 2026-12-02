@@ -64,7 +64,8 @@ const playHitSound = (collision) => {
   if (impactStrength > 1.5) {
     hitSound.volume = Math.random()
     hitSound.currentTime = 0;
-    hitSound.play();
+    // Browsers block audio until the user has interacted with the page
+    hitSound.play().catch(() => {});
   }
 };
 

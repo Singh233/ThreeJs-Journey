@@ -33,7 +33,7 @@ const scene = new THREE.Scene();
  * Object
  */
 const geometry = new THREE.BoxGeometry(1, 1, 1);
-const material = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+const material = new THREE.MeshBasicMaterial({ color: parameters.color });
 const mesh = new THREE.Mesh(geometry, material);
 scene.add(mesh);
 
@@ -55,7 +55,11 @@ gui.add(mesh.position, 'z')
     .name('Z');
 gui.add(mesh, 'visible');
 gui.add(material, 'wireframe');
-gui.addColor(material, 'color');
+// lil-gui would write the picked sRGB value straight into the color-managed THREE.Color,
+// so tweak a plain value and let Color.set() convert it
+gui.addColor(parameters, 'color').onChange(() => {
+    material.color.set(parameters.color);
+});
 
 /**
  * Sizes
