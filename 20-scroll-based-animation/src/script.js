@@ -35,6 +35,8 @@ const scene = new THREE.Scene();
 const textureLoader = new THREE.TextureLoader();
 const gradientTexture = textureLoader.load('textures/gradients/3.jpg');
 gradientTexture.magFilter = THREE.NearestFilter;
+// the gradient steps were authored as display (sRGB) values
+gradientTexture.colorSpace = THREE.SRGBColorSpace;
 // Material
 const material = new THREE.MeshToonMaterial({
     color: parameters.materialColor,
@@ -100,7 +102,8 @@ scene.add(particles);
  * Lights
  */
 
-const directionalLight = new THREE.DirectionalLight('#ffffff', 1);
+// intensity multiplied by Math.PI since three.js r155 switched to physically based light units
+const directionalLight = new THREE.DirectionalLight('#ffffff', Math.PI);
 directionalLight.position.set(1, 1, 0);
 scene.add(directionalLight);
 
@@ -193,11 +196,12 @@ window.addEventListener('mousemove', (e) => {
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 let previousTime = 0;
 
 const tick = () => {
-    const elapsedTime = clock.getElapsedTime();
+    timer.update();
+    const elapsedTime = timer.getElapsed();
     const deltaTime = elapsedTime - previousTime;
     previousTime = elapsedTime;
 

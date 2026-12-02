@@ -17,6 +17,7 @@ const textureLoader = new THREE.TextureLoader();
 const cubeTextureLoader = new THREE.CubeTextureLoader();
 
 const doorColorTexture = textureLoader.load('/textures/door/color.jpg');
+doorColorTexture.colorSpace = THREE.SRGBColorSpace;
 const doorAlphaTexture = textureLoader.load('/textures/door/alpha.jpg');
 const doorAmbientOcclusionTexture = textureLoader.load('/textures/door/ambientOcclusion.jpg');
 const doorHeightTexture = textureLoader.load('/textures/door/height.jpg');
@@ -25,6 +26,7 @@ const doorMetalnessTexture = textureLoader.load('/textures/door/metalness.jpg');
 const doorRoughnessTexture = textureLoader.load('/textures/door/roughness.jpg');
 
 const matcapTexture = textureLoader.load('/textures/matcaps/7.png');
+matcapTexture.colorSpace = THREE.SRGBColorSpace;
 const gradientsTexture = textureLoader.load('/textures/gradients/5.jpg');
 gradientsTexture.minFilter = THREE.NearestFilter
 gradientsTexture.magFilter = THREE.NearestFilter
@@ -38,6 +40,7 @@ const environmentMapTexture = cubeTextureLoader.load([
     '/textures/environmentMaps/3/pz.jpg',
     '/textures/environmentMaps/3/nz.jpg',
 ])
+environmentMapTexture.colorSpace = THREE.SRGBColorSpace;
 
 
 
@@ -140,12 +143,13 @@ scene.add(sphere, plane, torus);
 
 /**
  * Lights
+ * (intensities retuned for three.js r155+ physically based lights and sRGB output, to keep the original look)
  */
 
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+const ambientLight = new THREE.AmbientLight(0xffffff, 1);
 scene.add(ambientLight)
 
-const pointLight = new THREE.PointLight(0xffffff, 0.5)
+const pointLight = new THREE.PointLight(0xffffff, 1, 0, 0)
 pointLight.position.x = 2
 pointLight.position.y = 3;
 pointLight.position.z = 4;
@@ -200,11 +204,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Update objects
     sphere.rotation.y = elapsedTime * 0.1;

@@ -26,16 +26,17 @@ const scene = new THREE.Scene()
 
 /**
  * Lights
+ * (intensities retuned for three.js r155+ physically based lights and sRGB output, to keep the original look)
  */
 // Ambient light
-const ambientLight = new THREE.AmbientLight(0xffffff, 0.3)
-gui.add(ambientLight, 'intensity').min(0).max(1).step(0.001)
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.6)
+gui.add(ambientLight, 'intensity').min(0).max(3).step(0.001)
 scene.add(ambientLight)
 
 // Directional light
-const directionalLight = new THREE.DirectionalLight(0xffffff, 0.3)
+const directionalLight = new THREE.DirectionalLight(0xffffff, 0.6)
 directionalLight.position.set(2, 2, - 1)
-gui.add(directionalLight, 'intensity').min(0).max(1).step(0.001)
+gui.add(directionalLight, 'intensity').min(0).max(3).step(0.001)
 gui.add(directionalLight.position, 'x').min(- 5).max(5).step(0.001)
 gui.add(directionalLight.position, 'y').min(- 5).max(5).step(0.001)
 gui.add(directionalLight.position, 'z').min(- 5).max(5).step(0.001)
@@ -59,7 +60,7 @@ directionalLightCameraHelper.visible = false;
 scene.add(directionalLightCameraHelper)
 
 // Spot light
-const spotLight = new THREE.SpotLight(0xffffff, 0.3, 10, Math.PI * 0.3);
+const spotLight = new THREE.SpotLight(0xffffff, 0.6, 10, Math.PI * 0.3, 0, 0);
 
 spotLight.castShadow = false;
 spotLight.shadow.mapSize.width = 1024;
@@ -79,7 +80,7 @@ scene.add(spotLightCameraHelper);
 
 
 // Point light
-const pointLight = new THREE.PointLight(0xffffff, 0.3);
+const pointLight = new THREE.PointLight(0xffffff, 0.6, 0, 0);
 
 pointLight.castShadow = false;
 pointLight.shadow.mapSize.width = 1024;
@@ -189,16 +190,17 @@ renderer.setSize(sizes.width, sizes.height)
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
 renderer.shadowMap.enabled = false;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.type = THREE.PCFShadowMap;
 
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Update controls
     controls.update()

@@ -137,7 +137,6 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
-renderer.useLegacyLights = false;
 renderer.toneMapping = THREE.ReinhardToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMappingExposure = 1.5;
@@ -309,10 +308,11 @@ if (renderer.getPixelRatio() === 1 && !renderer.capabilities.isWebGL2) {
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const timer = new THREE.Timer();
 
 const tick = () => {
-  const elapsedTime = clock.getElapsedTime();
+  timer.update();
+  const elapsedTime = timer.getElapsed();
 
   // Update controls
   controls.update();

@@ -40,7 +40,7 @@ fontLoader.load(
             {
                 font,
                 size: 0.5,
-                height: 0.2,
+                depth: 0.2,
                 curveSegments: 5,
                 bevelEnabled: true,
                 bevelThickness: 0.03,
@@ -143,11 +143,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Update controls
     controls.update()

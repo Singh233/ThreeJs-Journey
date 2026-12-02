@@ -34,6 +34,7 @@ const loadingManagar = new THREE.LoadingManager();
 // }
 const textureLoader = new THREE.TextureLoader(loadingManagar);
 const colorTexture = textureLoader.load('/textures/door/color.jpg');
+colorTexture.colorSpace = THREE.SRGBColorSpace;
 const alphaTexture = textureLoader.load('/textures/door/alpha.jpg');
 const heightTexture = textureLoader.load('/textures/door/height.jpg');
 const normalTexture = textureLoader.load('/textures/door/normal.jpg');
@@ -116,11 +117,12 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 /**
  * Animate
  */
-const clock = new THREE.Clock()
+const timer = new THREE.Timer()
 
 const tick = () =>
 {
-    const elapsedTime = clock.getElapsedTime()
+    timer.update()
+    const elapsedTime = timer.getElapsed()
 
     // Update controls
     controls.update()

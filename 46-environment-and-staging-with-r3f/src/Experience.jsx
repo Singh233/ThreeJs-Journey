@@ -122,7 +122,7 @@ export default function Experience() {
         castShadow
         ref={directionalLight}
         position={sunPosition}
-        intensity={1.5}
+        intensity={4.5}
         shadow-mapSize={[1024, 1024]}
         shadow-camera-near={1}
         shadow-camera-far={10}
@@ -131,7 +131,7 @@ export default function Experience() {
         shadow-camera-bottom={-5}
         shadow-camera-left={-5}
       />
-      <ambientLight intensity={0.5} />
+      <ambientLight intensity={1.5} />
 
       <Sky sunPosition={sunPosition}/> */}
 
@@ -164,9 +164,12 @@ export default function Experience() {
           opacity: 0.2,
           blur: 3,
         }}
-        environment={"sunset"}
+        // Since three.js r163 materials lit by scene.environment ignore envMapIntensity,
+        // so the environment intensity is set on the environment itself
+        environment={{ preset: "sunset", environmentIntensity: envMapIntensity }}
         preset={"portrait"}
-        intensity={2}
+        // multiplied by Math.PI since three.js r155 switched to physically based light units
+        intensity={2 * Math.PI}
       >
         <mesh castShadow position-x={-2} position-y={1}>
           <sphereGeometry />
