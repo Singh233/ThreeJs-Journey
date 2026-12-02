@@ -1,40 +1,19 @@
-DS_Store
+# OS
 .DS_Store
-node_modules
 
-/04-local-server/node_modules
-/05-transform-objects/node_modules
-/06-animations/node_modules
-/07-cameras/node_modules
-/08-fullscreen-and-resizing/node_modules
-/09-geometries/node_modules
-/10-debug-ui/node_modules
-/11-textures/node_modules
-/12-materials/node_modules
-/13-3d-text/node_modules
-/14-go-live/node_modules
-/15-lights/node_modules
-/16-shadows/node_modules
-/18-particles/node_modules
-/19-galaxy-generator/node_modules
-/20-scroll-based-animation/node_modules
-/21-physics/node_modules
-/22-imported-models/node_modules
-/23-raycaster-and-mouse-events/node_modules
-/24-custom-models-with-blender/node_modules
-/25-realistic-render/node_modules
-/26-code-structuring-for-bigger-projects/node_modules
-/33-post-processing/node_modules
+# Dependencies (every lesson installs its own)
+node_modules/
 
-/39-importing-and-optimizing-the-scene/node_modules
-/40-adding-details-to-the-scene/node_modules
+# Build output (lessons build to <lesson>/dist)
+dist/
 
-/43-first-r3f-application/node_modules
-/44-r3f-drei/node_modules
-/45-debug-a-r3f-application/node_modules
-/46-environment-and-staging-with-r3f/node_modules
-/47-load-models-with-r3f/node_modules
-/48-3d-text-with-r3f/node_modules
-/49-portal-scene-with-r3f/node_modules
-/50-mouse-events-with-r3f/node_modules
-/51-post-processing-with-r3f/node_modules
+# Smoke test output
+tests/output/
+test-results/
+playwright-report/
+
+# Local env / editor
+.env
+.env.*
+.vercel
+*.log
