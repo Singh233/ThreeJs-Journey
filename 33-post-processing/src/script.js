@@ -138,7 +138,7 @@ const renderer = new THREE.WebGLRenderer({
 });
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFShadowMap;
-// Since three.js r154 the renderer only tone maps when drawing to the screen, so toneMapping and
+// Since three.js r155 the renderer only tone maps when drawing to the screen, so toneMapping and
 // toneMappingExposure no longer affect the scene rendered into the composer below (an OutputPass would
 // apply them, but it would also tone map the background, which this lesson never did)
 renderer.toneMapping = THREE.ReinhardToneMapping;
