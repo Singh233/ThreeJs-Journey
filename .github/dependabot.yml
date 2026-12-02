@@ -1,0 +1,56 @@
+# Keeps every lesson's dependencies (and the CI actions) up to date.
+# Each update is grouped into a single pull request across all lessons,
+# and CI builds, audits and smoke tests every lesson before it is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /04-local-server
+      - /05-transform-objects
+      - /06-animations
+      - /07-cameras
+      - /08-fullscreen-and-resizing
+      - /09-geometries
+      - /10-debug-ui
+      - /11-textures
+      - /12-materials
+      - /13-3d-text
+      - /14-go-live
+      - /15-lights
+      - /16-shadows
+      - /18-particles
+      - /19-galaxy-generator
+      - /20-scroll-based-animation
+      - /21-physics
+      - /22-imported-models
+      - /23-raycaster-and-mouse-events
+      - /24-custom-models-with-blender
+      - /25-realistic-render
+      - /26-code-structuring-for-bigger-projects
+      - /27-shaders
+      - /33-post-processing
+      - /39-importing-and-optimizing-the-scene
+      - /40-adding-details-to-the-scene
+      - /43-first-r3f-application
+      - /44-r3f-drei
+      - /45-debug-a-r3f-application
+      - /46-environment-and-staging-with-r3f
+      - /47-load-models-with-r3f
+      - /48-3d-text-with-r3f
+      - /49-portal-scene-with-r3f
+      - /50-mouse-events-with-r3f
+      - /51-post-processing-with-r3f
+      - /tests
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+      major:
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,16 @@
+{
+  "name": "threejs-journey-smoke-tests",
+  "private": true,
+  "type": "module",
+  "description": "Builds every lesson and checks in headless Chromium that it renders without errors",
+  "scripts": {
+    "install-lessons": "node scripts/lessons.mjs install",
+    "build-lessons": "node scripts/lessons.mjs build",
+    "audit-lessons": "node scripts/lessons.mjs audit",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "pngjs": "^7.0.0"
+  }
+}
