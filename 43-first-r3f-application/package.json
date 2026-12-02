@@ -8,13 +8,13 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "4.0",
-    "vite": "^4.3.9"
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
   },
   "dependencies": {
-    "@react-three/fiber": "8.13",
-    "react": "18.2",
-    "react-dom": "18.2",
-    "three": "^0.153.0"
+    "@react-three/fiber": "^9.8.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
   }
 }
