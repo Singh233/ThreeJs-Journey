@@ -69,7 +69,11 @@ for (const lesson of lessons(process.env.LESSONS ? process.env.LESSONS.split(','
         const server = await serveDirectory(dist)
         try {
             await page.goto(server.url, { waitUntil: 'load' })
-            await expect(page.locator('canvas').first()).toBeVisible()
+            // If the lesson crashed before showing a canvas, report why instead of just "not visible"
+            await expect(page.locator('canvas').first()).toBeVisible().catch((error) => {
+                if (problems.length) error.message += `\n\nErrors while loading the lesson:\n${problems.join('\n')}`
+                throw error
+            })
             // Bounded: some workers (e.g. drei's <Text>) keep a blob: request open forever
             await page.waitForLoadState('networkidle', { timeout: 10_000 }).catch(() => {})
             // Let models / textures finish decoding and a few frames render
@@ -79,19 +83,23 @@ for (const lesson of lessons(process.env.LESSONS ? process.env.LESSONS.split(','
             const pageScreenshot = await page.screenshot({ path: path.join(screenshotsDirectory, `${lesson}.png`) })
             await testInfo.attach('screenshot', { body: pageScreenshot, contentType: 'image/png' })
 
+            expect(problems, 'errors while loading the lesson').toEqual([])
+
             // Hide debug panels, HTML overlays and helper canvases so only the WebGL output is measured
-            await page.evaluate(() => {
+            const hasCanvas = await page.evaluate(() => {
                 const canvases = [...document.querySelectorAll('canvas')]
+                if (canvases.length === 0) return false
                 const main = canvases.reduce((a, b) => (b.clientWidth * b.clientHeight > a.clientWidth * a.clientHeight ? b : a))
                 main.dataset.smokeMain = ''
                 const style = document.createElement('style')
                 style.textContent = '* { visibility: hidden !important } canvas[data-smoke-main] { visibility: visible !important }'
                 document.head.append(style)
+                return true
             })
+            expect(hasCanvas, 'the canvas disappeared after loading').toBe(true)
+
             const ratio = canvasDetailRatio(await page.locator('canvas[data-smoke-main]').screenshot())
             testInfo.annotations.push({ type: 'canvas detail', description: `${(ratio * 100).toFixed(2)}% of pixels` })
-
-            expect(problems, 'errors while loading the lesson').toEqual([])
             expect(ratio, 'the canvas looks blank').toBeGreaterThan(MIN_DETAIL_RATIO)
         } finally {
             await server.close()

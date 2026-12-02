@@ -73,7 +73,7 @@ export default class Environment {
           child.material instanceof THREE.MeshStandardMaterial
         ) {
           child.material.envMap = this.environmentMap.texture;
-          child.material.envMapIntensity = this.environmentMap.inensity;
+          child.material.envMapIntensity = this.environmentMap.intensity;
           child.material.needsUpdate = true;
         }
       });

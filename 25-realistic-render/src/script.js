@@ -76,7 +76,7 @@ gltfLoader.load(
 
         gui.add(gltf.scene.rotation, 'y')
             .min(- Math.PI)
-            .min(Math.PI)
+            .max(Math.PI)
             .step(0.001)
             .name('rotation')
 
@@ -101,8 +101,8 @@ scene.add(directionalLight);
 
 gui.add(directionalLight, 'intensity').min(0).max(10).step(0.001).name('lightintensity');
 gui.add(directionalLight.position, 'x').min(-5).max(5).step(0.001).name('lightX');
-gui.add(directionalLight.position, 'y').min(-5).max(5).step(0.001).name('lightX');
-gui.add(directionalLight.position, 'z').min(-5).max(5).step(0.001).name('lightX');
+gui.add(directionalLight.position, 'y').min(-5).max(5).step(0.001).name('lightY');
+gui.add(directionalLight.position, 'z').min(-5).max(5).step(0.001).name('lightZ');
 
 /**
  * Sizes
