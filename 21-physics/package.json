@@ -8,11 +8,11 @@
     "build": "vite build"
   },
   "devDependencies": {
-    "vite": "^8.4.1"
+    "vite": "^8.4.6"
   },
   "dependencies": {
     "cannon-es": "^0.20.0",
     "lil-gui": "^0.21.0",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   }
 }
